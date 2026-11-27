@@ -1,95 +1,99 @@
-# AI-Powered Engineering Knowledge Assistant
 
-An AI-powered assistant that helps engineers search and understand technical documentation using Retrieval-Augmented Generation (RAG).
+# Engineering Knowledge Assistant
 
-## Features
+An AI-powered engineering knowledge assistant that enables developers to query technical documentation and receive context-aware, source-grounded answers.
 
-- Upload PDF, TXT, and Markdown documents
-- Document parsing and intelligent text chunking
-- Semantic search using Hugging Face embeddings
-- Vector storage with ChromaDB
-- Hybrid retrieval using dense search and BM25
-- Context-grounded answers using Groq LLMs
-- Source citations
-- Conversation memory and follow-up questions
-- LangGraph workflow with relevance grading and answer validation
-- FastAPI backend
-- Streamlit frontend
-- API rate limiting
-- Automated tests
+Built using **Python, FastAPI, Streamlit, LangChain, LangGraph, Gemini, Groq, and ChromaDB**.
 
-## Architecture
+[GitHub Repository](https://github.com/MuskanGupta1503/engineering-knowledge-assistant) · [Live API](https://engineering-knowledge-assistant.onrender.com) · [API Documentation](https://engineering-knowledge-assistant.onrender.com/docs)
 
-1. Upload engineering documentation.
-2. Parse and split documents into chunks.
-3. Generate embeddings using Hugging Face.
-4. Store vectors and metadata in ChromaDB.
-5. Retrieve relevant documents using hybrid search.
-6. Use LangGraph to coordinate retrieval, grading, generation, and validation.
-7. Generate answers using Groq.
-8. Serve the application through FastAPI and Streamlit.
+## Application Screenshots
 
-## Tech Stack
+### Application Interface
 
-- Python
-- FastAPI
-- Streamlit
-- LangChain
-- LangGraph
-- Groq
-- Hugging Face Sentence Transformers
-- ChromaDB
-- BM25
-- Pytest
+![Application Interface](screenshots/Screenshot%202026-11-27%208.20.16%20PM.png)
 
-## Project Structure
+### Answer and Retrieval Experience
 
-    engineering-knowledge-assistant/
-    ├── backend/
-    ├── frontend/
-    ├── ingestion/
-    ├── rag/
-    ├── tests/
-    ├── requirements.txt
-    ├── README.md
-    └── .gitignore
+![Answer and Retrieval Experience](screenshots/Screenshot%202026-11-27%208.20.26%20PM.png)
 
-## Setup
+## Key Features
 
-Install dependencies:
+- **Document ingestion:** Upload PDF, TXT, and Markdown engineering documents.
+- **Hybrid retrieval:** Combines dense vector search with BM25 keyword retrieval.
+- **Context-grounded answers:** Generates answers using retrieved documentation.
+- **Source citations:** Returns source filenames alongside generated answers.
+- **Conversation memory:** Supports contextual follow-up questions and query rewriting.
+- **Agentic RAG workflow:** Uses LangGraph for retrieval relevance grading and answer validation.
+- **REST API:** FastAPI endpoints for document ingestion and question answering.
+- **Interactive frontend:** Streamlit interface for uploading documents and querying knowledge.
+- **Rate limiting:** Protects API endpoints against excessive requests.
+- **Automated tests:** Pytest coverage for API behavior and rate limiting.
 
-    pip install -r requirements.txt
+## System Architecture
 
-Set your Groq API key as an environment variable:
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Document Ingestion]
+    D --> E[Parsing and Chunking]
+    E --> F[Gemini Embeddings]
+    F --> G[ChromaDB]
 
-    export GROQ_API_KEY="your_api_key"
+    C --> H[Question Answering]
+    H --> I[Query Rewriting]
+    I --> J[Hybrid Retrieval]
+    J --> G
+    J --> K[BM25 Retrieval]
+    G --> L[Reciprocal Rank Fusion]
+    K --> L
+    L --> M[LangGraph Workflow]
+    M --> N[Groq LLM]
+    N --> O[Answer Validation]
+    O --> P[Answer with Sources]
+```
 
-Run the FastAPI backend:
+## Technology Stack
 
-    uvicorn backend.main:app --host 0.0.0.0 --port 8008
-
-Run the Streamlit frontend in another terminal:
-
-    streamlit run frontend/app.py
+| Component | Technology |
+|---|---|
+| Language | Python |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| LLM | Groq |
+| Embeddings | Google Gemini |
+| Vector Database | ChromaDB |
+| Retrieval | Dense Search, BM25, Reciprocal Rank Fusion |
+| AI Frameworks | LangChain, LangGraph |
+| Testing | Pytest |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | API information |
-| GET | /health | Health check |
-| POST | /upload | Upload a document |
-| GET | /documents | List uploaded documents |
-| DELETE | /documents/{filename} | Delete a document |
-| POST | /ask | Ask an engineering question |
+| GET | `/` | API welcome endpoint |
+| GET | `/health` | Health check |
+| POST | `/upload` | Upload and ingest documents |
+| POST | `/ask` | Ask questions about uploaded documents |
 
-Interactive API documentation is available at `/docs`.
+Interactive API documentation is available at:
+
+[Swagger UI](https://engineering-knowledge-assistant.onrender.com/docs)
 
 ## Testing
 
-Run automated tests:
+Automated tests are implemented using Pytest.
 
-    pytest -q
+Run the test suite:
+
+```bash
+pytest -q
+```
+
+Tests cover API functionality and rate-limiting behavior.
 
 ## Current Limitations
 
@@ -98,10 +102,69 @@ Run automated tests:
 - Authentication and production-grade multi-user access controls are not implemented.
 - Answer quality depends on uploaded documentation and retrieval quality.
 
-## Future Improvements
+## Running Locally
 
-- Cloud-based vector database persistence
-- Persistent conversation storage
-- User authentication
-- Production deployment
-- Improved retrieval and evaluation
+Clone the repository:
+
+```bash
+git clone https://github.com/MuskanGupta1503/engineering-knowledge-assistant.git
+cd engineering-knowledge-assistant
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the required environment variables:
+
+```bash
+GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the backend:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+Start the frontend in another terminal:
+
+```bash
+streamlit run frontend/app.py
+```
+
+## Project Structure
+
+```text
+engineering-knowledge-assistant/
+│
+├── backend/
+│   ├── config.py
+│   └── main.py
+│
+├── frontend/
+│   └── app.py
+│
+├── ingestion/
+│   ├── chunker.py
+│   ├── parser.py
+│   └── pipeline.py
+│
+├── rag/
+│   ├── graph.py
+│   ├── memory.py
+│   └── qa.py
+│
+├── tests/
+│   ├── test_api.py
+│   └── test_rate_limit.py
+│
+├── screenshots/
+├── requirements.txt
+├── sample_api.txt
+├── sample_engineering.txt
+└── README.md
+```
