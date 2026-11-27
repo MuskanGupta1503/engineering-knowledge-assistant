@@ -9,7 +9,7 @@ st.set_page_config(
     layout="wide"
 )
 
-API_URL = "http://127.0.0.1:8008"
+API_URL = "https://engineering-knowledge-assistant.onrender.com"
 
 # Session state
 if "session_id" not in st.session_state:
