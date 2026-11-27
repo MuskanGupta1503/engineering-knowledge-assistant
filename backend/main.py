@@ -14,7 +14,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 import chromadb
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_groq import ChatGroq
 
 import os
@@ -63,8 +63,12 @@ class QuestionRequest(BaseModel):
 # 3. INITIALIZE MODELS AND DATABASE
 # --------------------------------------------------
 
-embedding_model = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
+if not os.environ.get("GEMINI_API_KEY"):
+    raise RuntimeError("Gemini API key is not configured.")
+
+embedding_model = GoogleGenerativeAIEmbeddings(
+    model="models/gemini-embedding-001",
+    google_api_key=os.environ["GEMINI_API_KEY"]
 )
 
 client = chromadb.PersistentClient(
