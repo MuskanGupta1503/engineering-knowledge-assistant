@@ -2,15 +2,14 @@ fastapi
 uvicorn
 langchain
 langchain-groq
-langchain-huggingface
 langchain-text-splitters
 chromadb
 pypdf
 python-multipart
 streamlit
 langgraph
-sentence-transformers
 rank-bm25
 slowapi
 requests
 pytest
+langchain-google-genai
