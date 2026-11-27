@@ -11,11 +11,11 @@ Built using **Python, FastAPI, Streamlit, LangChain, LangGraph, Gemini, Groq, an
 
 ### Application Interface
 
-![Application Interface](screenshots/Screenshot%202026-11-27%208.20.16%20PM.png)
+![Answer and Retrieval Experience](screenshots/Screenshot%202026-11-27%208.20.26%20PM.png)
 
 ### Answer and Retrieval Experience
 
-![Answer and Retrieval Experience](screenshots/Screenshot%202026-11-27%208.20.26%20PM.png)
+![Application Interface](screenshots/Screenshot%202026-11-27%208.20.16%20PM.png)
 
 ## Key Features
 
