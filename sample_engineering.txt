@@ -1,0 +1,9 @@
+Payment Retry Mechanism
+
+Our payment system supports automatic retries for failed transactions.
+
+A transaction can be retried up to three times.
+The retry interval uses exponential backoff.
+After three failures, the transaction is marked as FAILED.
+
+The system uses idempotency keys to prevent duplicate payments.

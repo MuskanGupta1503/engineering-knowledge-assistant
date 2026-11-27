@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_db/
+uploads/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.streamlit/secrets.toml
+.ipynb_checkpoints/

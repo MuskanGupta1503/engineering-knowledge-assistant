@@ -1,0 +1,6 @@
+
+API Authentication
+
+All internal APIs require authentication.
+Requests must include a valid JWT token.
+Expired tokens are rejected with HTTP 401.
